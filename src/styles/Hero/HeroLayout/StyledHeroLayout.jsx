@@ -1,69 +1,114 @@
-import styled from 'styled-components';
-
-export const StyledHeroSectionBackdrop = styled.div`
-  background-color: ${props => props.theme.neutrals.heroBackdrop};
-  background: linear-gradient(
-    to right,
-    ${props => props.theme.gradients.heroSectionBackdropLeft} 50%,
-    ${props => props.theme.gradients.heroSectionBackdropRight} 80%
-  );
-`;
+import styled, { keyframes } from 'styled-components';
 
 export const StyledHeroSection = styled.section`
-  width: 100%;
-  height: 100vh;
-  min-height: 100vh;
-  /* For mobile */
-  height: 100svh;
-  /* background: linear-gradient(to top, #0181f1, skyblue); */
-  background: linear-gradient(
-    176.3deg,
-    ${props => props.theme.gradients.heroBgTop},
-    ${props => props.theme.gradients.heroBgBottom} 88%,
-    ${props => props.theme.gradients.heroBgBtmRtCorner} 90.7%
-  );
-
-  clip-path: polygon(0px 0px, 100% 0px, 100% 90%, 0px 100%);
-
-  overflow: hidden;
   position: relative;
+  width: 100%;
+  min-height: 100vh;
+  /* For mobile browser chrome */
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 14rem 0 14rem;
+  overflow: hidden;
 
-  @media ${props => props.theme.bp.desktopXS} {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-    clip-path: polygon(0px 0px, 100% 0px, 100% 94.5%, 0px 100%);
+  /* Local shade on the text side; the castle stays clear on the right */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        100deg,
+        rgba(6, 6, 7, 0.78) 0%,
+        rgba(6, 6, 7, 0.45) 38%,
+        transparent 65%
+      ),
+      linear-gradient(to top, rgba(6, 6, 7, 0.65), transparent 45%);
+  }
+
+  @media ${({ theme }) => theme.bp.tabletL} {
+    padding: 12rem 0 12rem;
+    &::before {
+      background: linear-gradient(
+        to top,
+        rgba(6, 6, 7, 0.88) 0%,
+        rgba(6, 6, 7, 0.55) 55%,
+        rgba(6, 6, 7, 0.2) 100%
+      );
+    }
   }
 `;
 
 export const StyledHeroContainer = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  place-items: end;
-  height: 90%;
-  margin: 0 10rem;
-  max-width: 114rem;
   position: relative;
-  @media ${props => props.theme.bp.desktopXS} {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-    grid-row: 2 / 3;
-    margin: 0 18rem;
-    place-items: center;
-  }
-  @media ${props => props.theme.bp.tabletS} {
-    margin: 0 12rem;
-  }
-  @media ${props => props.theme.bp.mobileL} {
-    margin: 0 6rem;
-    grid-row: 1 / 2;
-    grid-template-rows: 1fr 1fr 1fr;
-    place-self: center;
+  width: 100%;
+  max-width: 132rem;
+  margin: 0 auto;
+  padding: 0 10rem;
 
-    & div {
-      grid-row: 2 / 3;
-      z-index: 1500;
-    }
+  @media ${({ theme }) => theme.bp.desktopS} {
+    padding: 0 8rem;
+  }
+  @media ${({ theme }) => theme.bp.tabletL} {
+    padding: 0 3.2rem;
+  }
+  @media ${({ theme }) => theme.bp.mobileL} {
+    padding: 0 2.4rem;
+  }
+`;
+
+export const StyledHeroMeta = styled.div`
+  position: absolute;
+  top: 50%;
+  right: 3.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  writing-mode: vertical-rl;
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  color: ${({ theme }) => theme.onBackdrop.faint};
+  transform: translateY(-50%);
+
+  @media ${({ theme }) => theme.bp.tabletL} {
+    display: none;
+  }
+`;
+
+const drip = keyframes`
+  0% { transform: scaleY(0); transform-origin: top; }
+  45% { transform: scaleY(1); transform-origin: top; }
+  55% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+`;
+
+export const StyledScrollCue = styled.a`
+  && {
+    display: flex;
+  }
+  position: absolute !important;
+  left: 50%;
+  bottom: 3.6rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  transform: translateX(-50%);
+  font-family: ${({ theme }) => theme.fonts.mono};
+  font-size: 1.05rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: ${({ theme }) => theme.onBackdrop.muted};
+
+  & i {
+    display: block;
+    width: 0.1rem;
+    height: 5.6rem;
+    background-color: ${({ theme }) => theme.onBackdrop.muted};
+    animation: ${drip} 2.4s ${({ theme }) => theme.ease} infinite;
+  }
+
+  @media ${({ theme }) => theme.bp.mobileL} {
+    display: none !important;
   }
 `;

@@ -1,72 +1,51 @@
 import styled, { css } from 'styled-components';
 
 export const StyledProjectImageContainer = styled.div`
+  height: 100%;
+
   & picture {
-    max-width: 70rem;
     display: block;
-    width: 62rem;
-    height: 40rem;
-    border-radius: 0.2rem;
+    height: 100%;
+    min-height: 34rem;
+
+    @media ${({ theme }) => theme.bp.desktopXS} {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  & img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-
-    @media ${props => props.theme.bp.desktopS} {
-      height: 32rem;
-      width: 52rem;
-    }
-
-    @media ${props => props.theme.bp.tabletL} {
-      height: auto;
-      width: auto;
-      width: 100%;
-      height: auto;
-      /* max-height: 40rem; */
-      max-width: 100%;
-    }
-
-    & img {
-      object-fit: cover;
-
-      display: block;
-      height: 100%;
-      width: 100%;
-      border-radius: 0.2rem;
-    }
+    object-position: top center;
+    transition: transform 1.4s ${({ theme }) => theme.ease},
+      filter 1.4s ${({ theme }) => theme.ease};
+    filter: saturate(0.9);
   }
 `;
 
 export const StyledProjectImage = styled.div`
-  grid-column: 1 / 8;
-  grid-area: 1 / 1 / -1 / 8;
-  box-shadow: 0 0.3rem 0.3rem 0 rgb(0 0 0 / 15%);
-  border-radius: 0.2rem;
-  box-shadow: 0 1rem 2.5rem -1.8rem ${props => props.theme.primary.li};
-  ${props =>
-    props.pageTheme === 'dark' &&
-    css`
-      box-shadow: none;
-    `}
-  @media ${props => props.theme.bp.desktopS} {
-    height: 32rem;
-    width: 52rem;
+  position: relative;
+  overflow: hidden;
+  border-right: 0.1rem solid ${({ theme }) => theme.surface.border};
+
+  li:hover & img {
+    transform: scale(1.03);
+    filter: saturate(1);
   }
 
-  @media ${props => props.theme.bp.tabletL} {
-    grid-column: 1 / -1;
-    grid-row: 1 / 2;
-    height: auto;
-    width: auto;
-  }
-  ${props =>
-    props.alternate &&
+  ${({ $alternate }) =>
+    $alternate &&
     css`
-      grid-column: 6 / -1;
-      grid-area: 1 / 6 / -1 / -1;
-
-      @media ${props => props.theme.bp.tabletL} {
-        grid-column: 1 / -1;
-        grid-row: 1 / 2;
-        height: auto;
-        width: auto;
-      }
+      order: 2;
+      border-right: none;
+      border-left: 0.1rem solid ${({ theme }) => theme.surface.border};
     `}
+
+  @media ${({ theme }) => theme.bp.desktopXS} {
+    order: 0;
+    border: none;
+    border-bottom: 0.1rem solid ${({ theme }) => theme.surface.border};
+  }
 `;

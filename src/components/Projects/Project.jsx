@@ -16,24 +16,22 @@ import {
 } from '../../utils/animations';
 import { useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { useGlobalContext } from '../../Context/Context';
 
 const Project = ({ project, description, alternate }) => {
   const { t } = useTranslation();
-  const { theme } = useGlobalContext();
   const shouldReduceMotion = useReducedMotion();
   return (
     <StyledProjectItem
       initial={shouldReduceMotion ? 'noMotion' : 'hidden'}
       whileInView='visible'
       // 'amount' = when about half the component is visible animate
-      viewport={{ once: true, amount: 0.4 }}
+      viewport={{ once: true, amount: 0.25 }}
       variants={
         !alternate ? projectSlideLeftVariants : projectSlideRightVariants
       }
-      alternate={alternate}
+      $alternate={alternate}
     >
-      <StyledProjectImage pageTheme={theme} alternate={alternate}>
+      <StyledProjectImage $alternate={alternate}>
         <StyledProjectImageContainer>
           <picture>
             <source
@@ -46,12 +44,12 @@ const Project = ({ project, description, alternate }) => {
               type='image/webp'
               media='(max-width: 768px)'
             />
-            <img src={project.imageUrl} alt={project.title} />
+            <img src={project.imageUrl} alt={project.title} loading='lazy' />
           </picture>
         </StyledProjectImageContainer>
       </StyledProjectImage>
-      <StyledProjectContent alternate={alternate}>
-        <StyledProjectContentBorder alternate={alternate}>
+      <StyledProjectContent $alternate={alternate}>
+        <StyledProjectContentBorder>
           <span>{project.period || t('featured-tag')}</span>
           <h3>{project.title}</h3>
           <StyledProjectDescriptionContainer>

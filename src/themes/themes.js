@@ -10,13 +10,20 @@ const bpSize = {
   desktopM: '75em', //1200px
   desktopL: '87.5em', //1400px
 };
+
+const fonts = {
+  // Body and UI
+  primary: "'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  // Display headings (the original brush face)
+  secondary: "GazeNozarashi, system-ui, cursive",
+  // Japanese text
+  tertiary: "'Zen Kurenaido', 'Hiragino Sans', 'Yu Gothic', sans-serif",
+  // Small labels, numbers and metadata
+  mono: "'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace",
+};
+
 export const base = {
-  fonts: {
-    primary: 'Montserrat, system-ui, sans-serif',
-    secondary: 'GazeNozarashi, system-ui, cursive',
-    // 'Secondary' font for Japanese text
-    tertiary: 'Zen Kurenaido, sans-serif',
-  },
+  fonts,
   bp: {
     mobileS: `only screen and (max-width: ${bpSize.mobileS})`,
     mobileM: `only screen and (max-width: ${bpSize.mobileM})`,
@@ -28,153 +35,101 @@ export const base = {
     desktopM: `only screen and (max-width: ${bpSize.desktopM})`,
     desktopL: `only screen and (max-width: ${bpSize.desktopL})`,
   },
+  ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+  radius: { sm: '0.6rem', md: '1rem', lg: '1.6rem' },
 };
 
-// Light Theme
-const lightPalette = {
-  primary: {
-    50: '#ffffff',
-    100: '#ecf6faed',
-    200: '#ecf6fa',
-    300: '#407ac3',
-    350: '#79a2d5',
-    400: '#2b548a',
-    500: '#244977',
-    600: '#1e3e67',
-  },
-  secondary: {},
-  tertiary: {
-    600: '#ce373c',
-  },
-  neutrals: {
-    100: '#eee',
-    200: '#fbf3e2',
-    300: '#f1f2daff',
-  },
-  gradients: {
-    hero: ['#fedccdcc', '#f5cce9cc', '#fedccdcc'],
-    heroSectionBackdrop: ['#fbf3e2', '#fbf3e2'],
-    footer: ['#fedccdcc', '#f5cce9cc'],
-  },
+// Shared palette: black, charcoal, off-white, muted grey and a vermilion accent
+// taken from Tokyo Tower.
+const ink = '#0a0a0b';
+const offWhite = '#f3f1ec';
+const accent = '#e5483d';
+
+// Text that sits directly on the photographic backdrop is always light: the
+// backdrop is dark in both themes. Only surfaces (cards, panels) change.
+const onBackdrop = {
+  text: offWhite,
+  muted: 'rgba(243, 241, 236, 0.72)',
+  faint: 'rgba(243, 241, 236, 0.45)',
+  line: 'rgba(243, 241, 236, 0.18)',
 };
 
-// Dark Theme
-const darkPalette = {
-  primary: {
-    50: '#283e51',
-    100: '#1e3e67',
-    200: '#244977',
-    300: '#bfccdc',
-    350: '#79a2d5',
-    400: '#407ac3',
-    500: '#ecf6fa',
-    600: '#ecf6faed',
-  },
-  secondary: {},
-  tertiary: { 600: '#ce373c' },
-  neutrals: { 100: '#121212', 200: '#cfd7e1', 300: '#222222ff' },
-  gradients: {
-    hero: ['#283e51', '#0a2342', '#cfd7e1'],
-    heroSectionBackdrop: ['#dee4eb', '#cfd7e1'],
-    footer: ['#2b548acc', '#deb9d4'],
-  },
-};
+const buildTheme = surface => ({
+  mode: surface.mode,
+  ink,
+  accent,
+  onBackdrop,
+  surface,
+  backdrop: surface.backdrop,
 
-export const darkTheme = {
+  // Compatibility aliases for the original token names
   primary: {
-    h1: darkPalette.primary[600],
-    p: darkPalette.primary[600],
-    span: darkPalette.primary[600],
-    li: darkPalette.primary[600],
-    link: darkPalette.primary[600],
-    navigationBars: darkPalette.primary[600],
-    scrollbarThumb: darkPalette.primary[600],
-    footerContentBg: darkPalette.primary[200],
-    h2: darkPalette.primary[350],
-    navLinkHover: darkPalette.primary[400],
-    h3: darkPalette.primary[300],
-    h4: darkPalette.primary[300],
-    skillLiText: darkPalette.primary[300],
-    scrollbarThumbHover: darkPalette.primary[300],
-    scrollbarTrack: darkPalette.primary[300],
-    linkHover: darkPalette.primary[350],
-    skillLiBg: darkPalette.primary[200],
-    projectDescBg: darkPalette.primary[200],
-    body: darkPalette.primary[50],
-    main: darkPalette.primary[50],
+    h1: onBackdrop.text,
+    p: 'inherit',
+    span: 'inherit',
+    li: 'inherit',
+    link: 'inherit',
+    navigationBars: onBackdrop.text,
+    scrollbarThumb: 'rgba(243, 241, 236, 0.35)',
+    scrollbarThumbHover: 'rgba(243, 241, 236, 0.6)',
+    scrollbarTrack: 'transparent',
+    footerContentBg: 'transparent',
+    h2: onBackdrop.text,
+    navLinkHover: accent,
+    h3: 'inherit',
+    h4: 'inherit',
+    skillLiText: surface.chipText,
+    linkHover: accent,
+    skillLiBg: surface.chipBg,
+    projectDescBg: surface.bg,
+    body: ink,
+    main: 'transparent',
   },
   tertiary: {
-    textSelection: darkPalette.tertiary[600],
-    focusOutline: darkPalette.tertiary[600],
-    sunShadow: darkPalette.tertiary[600],
-    linkBorder: darkPalette.tertiary[600],
-    sidebarBorder: darkPalette.tertiary[600],
-    projectBorder: darkPalette.tertiary[600],
-    navigationBorder: darkPalette.tertiary[600],
+    textSelection: accent,
+    focusOutline: accent,
+    sunShadow: accent,
+    linkBorder: accent,
+    sidebarBorder: onBackdrop.line,
+    projectBorder: accent,
+    navigationBorder: onBackdrop.line,
   },
   neutrals: {
-    footerText: darkPalette.neutrals[200],
-    aboutBackdrop: darkPalette.neutrals[200],
-    imageBorder: darkPalette.neutrals[200],
-    textSelectionColor: darkPalette.neutrals[100],
+    footerText: onBackdrop.text,
+    aboutBackdrop: 'transparent',
+    imageBorder: surface.border,
+    textSelectionColor: '#ffffff',
   },
-  gradients: {
-    heroBgBottom: darkPalette.gradients.hero[0],
-    heroBgTop: darkPalette.gradients.hero[1],
-    heroBgBtmRtCorner: darkPalette.gradients.hero[2],
-    heroSectionBackdropLeft: darkPalette.gradients.heroSectionBackdrop[0],
-    heroSectionBackdropRight: darkPalette.gradients.heroSectionBackdrop[1],
-    footerBgBottom: darkPalette.gradients.footer[1],
-    footerBgTop: darkPalette.gradients.footer[0],
-  },
-};
+});
 
-export const lightTheme = {
-  primary: {
-    h1: lightPalette.primary[600],
-    p: lightPalette.primary[600],
-    span: lightPalette.primary[600],
-    li: lightPalette.primary[600],
-    link: lightPalette.primary[600],
-    navigationBars: lightPalette.primary[600],
-    scrollbarThumb: lightPalette.primary[600],
-    footerContentBg: lightPalette.primary[400],
-    h2: lightPalette.primary[400],
-    navLinkHover: lightPalette.primary[350],
-    h3: lightPalette.primary[300],
-    h4: lightPalette.primary[300],
-    skillLiText: lightPalette.primary[300],
-    scrollbarThumbHover: lightPalette.primary[300],
-    scrollbarTrack: lightPalette.primary[300],
-    linkHover: lightPalette.primary[300],
-    skillLiBg: lightPalette.primary[200],
-    projectDescBg: lightPalette.primary[200],
-    body: lightPalette.primary[50],
-    main: lightPalette.primary[50],
-  },
-  tertiary: {
-    textSelection: lightPalette.tertiary[600],
-    focusOutline: lightPalette.tertiary[600],
-    sunShadow: lightPalette.tertiary[600],
-    linkBorder: lightPalette.tertiary[600],
-    sidebarBorder: lightPalette.tertiary[600],
-    projectBorder: lightPalette.tertiary[600],
-    navigationBorder: lightPalette.tertiary[600],
-  },
-  neutrals: {
-    footerText: lightPalette.neutrals[300],
+// Night: charcoal glass panels over a darker scrim
+export const darkTheme = buildTheme({
+  mode: 'dark',
+  bg: 'rgba(16, 16, 18, 0.62)',
+  bgSolid: '#141416',
+  bgHover: 'rgba(24, 24, 27, 0.78)',
+  text: '#ece9e3',
+  muted: 'rgba(236, 233, 227, 0.66)',
+  border: 'rgba(255, 255, 255, 0.09)',
+  borderHover: 'rgba(255, 255, 255, 0.2)',
+  chipBg: 'rgba(255, 255, 255, 0.06)',
+  chipText: 'rgba(236, 233, 227, 0.86)',
+  shadow: '0 2.4rem 6rem -2.4rem rgba(0, 0, 0, 0.7)',
+  backdrop: { scrim: 0.58, vignette: 0.75 },
+});
 
-    aboutBackdrop: lightPalette.neutrals[200],
-    imageBorder: lightPalette.neutrals[200],
-    textSelectionColor: lightPalette.neutrals[100],
-  },
-  gradients: {
-    heroBgBottom: lightPalette.gradients.hero[0],
-    heroBgTop: lightPalette.gradients.hero[1],
-    heroBgBtmRtCorner: lightPalette.gradients.hero[2],
-    heroSectionBackdropLeft: lightPalette.gradients.heroSectionBackdrop[0],
-    heroSectionBackdropRight: lightPalette.gradients.heroSectionBackdrop[1],
-    footerBgBottom: lightPalette.gradients.footer[0],
-    footerBgTop: lightPalette.gradients.footer[0],
-  },
-};
+// Day: off-white paper panels over a lighter scrim, so more of the city shows
+export const lightTheme = buildTheme({
+  mode: 'light',
+  bg: 'rgba(245, 243, 238, 0.9)',
+  bgSolid: '#f5f3ee',
+  bgHover: 'rgba(250, 249, 246, 0.96)',
+  text: '#141416',
+  muted: '#55545b',
+  border: 'rgba(20, 20, 22, 0.08)',
+  borderHover: 'rgba(20, 20, 22, 0.2)',
+  chipBg: 'rgba(20, 20, 22, 0.05)',
+  chipText: '#2b2b30',
+  shadow: '0 2.4rem 6rem -2.4rem rgba(0, 0, 0, 0.55)',
+  backdrop: { scrim: 0.42, vignette: 0.6 },
+});

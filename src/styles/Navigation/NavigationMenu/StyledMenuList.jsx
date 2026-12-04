@@ -2,13 +2,12 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
 export const StyledMenuList = styled(motion.ul)`
-  position: absolute;
-  top: 6.5rem;
-  right: 8rem;
-  width: fit-content;
-  z-index: 2000000;
-  @media ${props => props.theme.bp.mobileM} {
-    top: 4.5rem;
-    right: 10rem;
-  }
+  position: fixed;
+  top: 12rem;
+  left: 3.2rem;
+  right: 3.2rem;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 `;

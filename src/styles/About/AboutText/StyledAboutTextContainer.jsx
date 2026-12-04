@@ -1,44 +1,38 @@
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
+import { surfacePanel } from '../../UI/surface';
 
 // About text
 export const StyledAboutTextContainer = styled(motion.div)`
+  ${surfacePanel};
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
-  width: 100%;
-  height: 100%;
-  /* grid-column: 2 / -1; */
-  position: relative;
-  max-width: 50rem;
-  /* margin-right: 75rem; */
-  padding-right: 5rem;
-  z-index: 100000;
+  gap: 2rem;
+  padding: 4.8rem 5.2rem;
+
   & p {
-    @media ${props => props.theme.bp.tabletS} {
-      font-size: 1.4rem;
+    font-size: 1.65rem;
+    line-height: 1.8;
+    color: ${({ theme }) => theme.surface.muted};
+  }
+
+  /* The opening paragraph leads, a touch larger and full strength */
+  & p:first-child {
+    font-size: 1.9rem;
+    line-height: 1.65;
+    color: ${({ theme }) => theme.surface.text};
+  }
+
+  @media ${({ theme }) => theme.bp.tabletL} {
+    padding: 3.6rem 3.2rem;
+  }
+  @media ${({ theme }) => theme.bp.mobileL} {
+    padding: 2.8rem 2.4rem;
+    & p {
+      font-size: 1.5rem;
     }
-    @media ${props => props.theme.bp.mobileM} {
-      font-size: 1.2rem;
-      padding: 0 2rem;
+    & p:first-child {
+      font-size: 1.7rem;
     }
-  }
-  @media ${props => props.theme.bp.desktopM} {
-    padding-left: 1rem;
-  }
-  @media ${props => props.theme.bp.desktopS} {
-    padding-left: 5rem;
-  }
-  @media ${props => props.theme.bp.desktopXS} {
-    padding-left: 0;
-    align-self: center;
-    justify-self: center;
-  }
-  @media ${props => props.theme.bp.tabletS} {
-    max-width: 38rem;
-  }
-  @media ${props => props.theme.bp.mobileL} {
-    padding-right: 0;
-    padding-top: 2rem;
   }
 `;

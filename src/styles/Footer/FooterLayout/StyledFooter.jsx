@@ -1,23 +1,20 @@
 import styled from 'styled-components';
 
 export const StyledFooter = styled.footer`
-  display: grid;
-  grid-template-rows: 1.7fr 1fr;
-  height: 75rem;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   margin-top: 8rem;
+  color: ${({ theme }) => theme.onBackdrop.text};
+  /* Clear sky at the top for the tower, a deep floor for the text */
   background: linear-gradient(
     to bottom,
-    transparent,
-    ${props => props.theme.gradients.footerBgBottom},
-    ${props => props.theme.gradients.footerBgTop} 80%
+    transparent 0%,
+    transparent 40%,
+    rgba(6, 6, 7, 0.55) 70%,
+    rgba(6, 6, 7, 0.92) 100%
   );
-  @media ${props => props.theme.bp.desktopXS} {
-    margin-top: 0;
-  }
-  @media ${props => props.theme.bp.tabletS} {
-    height: auto;
-  }
-  @media ${props => props.theme.bp.mobileM} {
-    height: 70rem;
-  }
 `;

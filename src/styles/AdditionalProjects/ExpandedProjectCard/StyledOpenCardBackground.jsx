@@ -2,14 +2,11 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
 export const StyledOpenCardBackground = styled(motion.div)`
-  height: 100vh;
-  width: 100vw;
   position: fixed;
+  inset: 0;
   z-index: 10000001;
-  top: 0;
-  right: 0;
-  left: 0;
-  bottom: 0;
-  background: rgba(10, 10, 10, 0.7);
+  background: rgba(6, 6, 7, 0.72);
+  backdrop-filter: blur(0.8rem);
+  -webkit-backdrop-filter: blur(0.8rem);
   cursor: pointer;
 `;

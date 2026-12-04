@@ -23,10 +23,11 @@ const NavMenu = ({ toggle }) => {
       // aria-label="menubar navigation"
     >
       {/* Mapping over language JSON files here  */}
-      {navSections.map(section => {
+      {navSections.map((section, index) => {
         return (
           <MenuItem
             key={section.id} // add the key prop here
+            index={index}
             sectionHref={section.sectionHref}
             sectionTitle={section.sectionTitle}
             toggle={toggle}

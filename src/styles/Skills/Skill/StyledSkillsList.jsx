@@ -3,8 +3,7 @@ import { motion } from 'framer-motion';
 
 export const StyledSkillsList = styled(motion.ul)`
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 1.6rem;
+  gap: 1.2rem;
   width: 100%;
 `;

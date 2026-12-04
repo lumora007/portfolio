@@ -5,11 +5,11 @@
 export const showcaseData = [
   {
     id: crypto.randomUUID(),
-    title: 'Ticketing Platform',
-    technologies: ['React', 'Python', 'Django', 'MVC', 'RESTful API'],
-    imageUrl: '/rasters/proj-luma.webp',
-    mobileUrl: '/rasters/proj-luma.webp',
-    livelink: 'https://lu.ma/',
+    title: 'Hello Patient',
+    technologies: ['Voice AI', 'LLM Agents', 'Python', 'FastAPI', 'Next.js'],
+    imageUrl: '/rasters/proj-hellopatient.webp',
+    mobileUrl: '/rasters/proj-hellopatient.webp',
+    livelink: 'https://www.hellopatient.com/',
   },
   {
     id: crypto.randomUUID(),

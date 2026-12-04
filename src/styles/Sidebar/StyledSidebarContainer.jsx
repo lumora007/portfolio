@@ -1,25 +1,30 @@
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
+// Social rail, bottom left: icons stacked over a hairline that runs to the
+// bottom edge of the screen.
 export const StyledSidebarContainer = styled(motion.div)`
   position: fixed;
-  left: -1.5rem;
-  right: auto;
-  top: 68.5%;
+  left: 3.2rem;
+  bottom: 0;
+  z-index: 20;
   display: flex;
   flex-direction: column;
-  z-index: 10000;
-  padding: 1rem 0 1rem 1rem;
-  border-radius: 1.5rem;
-  border-top: 1.5px solid
-    ${props =>
-      props.atBottom
-        ? props.theme.neutrals.footerText
-        : props.theme.tertiary.sidebarBorder};
-  border-bottom: 1.5px solid
-    ${props =>
-      props.atBottom
-        ? props.theme.neutrals.footerText
-        : props.theme.tertiary.sidebarBorder};
-  transition: border-bottom 0.3s;
+  align-items: center;
+  gap: 2rem;
+
+  &::after {
+    content: '';
+    display: block;
+    width: 0.1rem;
+    height: 9rem;
+    background-color: ${({ theme, atBottom }) =>
+      atBottom ? theme.accent : theme.onBackdrop.line};
+    transition: background-color 0.6s ${({ theme }) => theme.ease};
+  }
+
+  /* !important: framer-motion writes an inline display on this element */
+  @media ${({ theme }) => theme.bp.desktopXS} {
+    display: none !important;
+  }
 `;

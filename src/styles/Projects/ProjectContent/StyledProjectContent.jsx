@@ -1,154 +1,89 @@
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
+import { chip, eyebrow } from '../../UI/surface';
 
 export const StyledProjectContent = styled.div`
-  grid-column: 7 / -1;
-  grid-area: 1 / 7 / -1 / -1;
+  display: flex;
+  flex-direction: column;
+  padding: 4.4rem 4.4rem 3.6rem;
 
-  @media ${props => props.theme.bp.desktopS} {
-    grid-column: 5 / -1;
+  @media ${({ theme }) => theme.bp.tabletL} {
+    padding: 3.2rem 2.8rem 2.8rem;
   }
-  @media ${props => props.theme.bp.tabletL} {
-    grid-column: 1 / -1;
-    grid-row: 2 / -1;
-  }
+`;
 
-  & span {
-    font-size: 1.4rem;
-    font-weight: 500;
-    letter-spacing: 0.1rem;
-    line-height: 1.5rem;
-    font-family: ${props => props.theme.fonts.primary};
-    color: ${props => props.theme.primary.span};
-    text-transform: lowercase;
-    margin-bottom: 0.3rem;
-    @media ${props => props.theme.bp.desktopS} {
-      font-size: 1.2rem;
-    }
-    @media ${props => props.theme.bp.tabletL} {
-      font-size: 1.8rem;
-      padding-right: 2rem;
-      padding-left: 2rem;
-    }
-    @media ${props => props.theme.bp.mobileM} {
-      font-size: 1.6rem;
+export const StyledProjectContentBorder = styled.div`
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  /* Period or "project" tag, with the running project number */
+  & > span {
+    ${eyebrow};
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    color: ${({ theme }) => theme.surface.muted};
+
+    &::before {
+      content: counter(project, decimal-leading-zero);
+      color: ${({ theme }) => theme.accent};
     }
   }
 
   & h3 {
-    margin-bottom: 1.6rem;
-    @media ${props => props.theme.bp.tabletL} {
-      padding-right: 2rem;
-      padding-left: 2rem;
-      font-size: 2.4rem;
-    }
-    @media ${props => props.theme.bp.mobileM} {
-      font-size: 2rem;
-    }
+    margin: 1.6rem 0 1.8rem;
+    font-size: clamp(2.4rem, 2.4vw, 3.2rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    color: ${({ theme }) => theme.surface.text};
   }
 
-  & ul {
+  /* Technologies */
+  & > ul {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
-    position: relative;
-    gap: 2rem;
-    margin-top: 1.5rem;
-    margin-bottom: 1rem;
-
-    @media ${props => props.theme.bp.desktopS} {
-      margin-left: 25rem;
-    }
-
-    @media ${props => props.theme.bp.tabletL} {
-      padding-right: 2rem;
-      padding-left: 2rem;
-    }
-
-    @media ${props => props.theme.bp.mobileL} {
-      margin-left: 0;
-    }
-
-    ${props =>
-      props.alternate &&
-      css`
-        justify-content: flex-start;
-
-        @media ${props => props.theme.bp.desktopS} {
-          margin-left: 0rem;
-          margin-right: 25rem;
-        }
-        @media ${props => props.theme.bp.mobileL} {
-          margin-right: 0;
-        }
-      `}
+    gap: 0.8rem;
+    margin-top: 2.4rem;
 
     & li {
-      font-family: ${props => props.theme.fonts.primary};
-      color: ${props => props.theme.primary.li};
-      font-weight: 500;
-
-      @media ${props => props.theme.bp.mobileM} {
-        font-size: 1.2rem;
-      }
-
-      & svg {
-        width: 2.6rem;
-        height: auto;
-        @media ${props => props.theme.bp.mobileM} {
-          width: 2.2rem;
-        }
-      }
+      ${chip};
     }
   }
 
-  ${props =>
-    props.alternate &&
-    css`
-      grid-column: 1 / 7;
-      @media ${props => props.theme.bp.desktopS} {
-        grid-column: 1 / 9;
-      }
-      @media ${props => props.theme.bp.tabletL} {
-        grid-column: 1 / -1;
-      }
-      & div {
-        text-align: start;
-      }
-    `}
-`;
+  /* Repository / live links */
+  & > div {
+    margin-top: auto;
+    padding-top: 2.8rem;
 
-export const StyledProjectContentBorder = styled.div`
-  border-inline-end: 0.2rem solid;
-  border-block-start: 0.2rem solid;
-  text-align: end;
-  padding-top: 1.2rem;
-  padding-right: 1.2rem;
-  border-image-source: radial-gradient(
-    circle at top right,
-    ${props => props.theme.tertiary.projectBorder},
-    transparent 30%
-  );
-  border-image-slice: 1;
+    & ul {
+      display: flex;
+      gap: 1rem;
+    }
 
-  @media ${props => props.theme.bp.tabletL} {
-    border: none;
-    padding: 0;
+    & a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 4.4rem;
+      height: 4.4rem;
+      border-radius: 50%;
+      border: 0.1rem solid ${({ theme }) => theme.surface.border};
+      color: ${({ theme }) => theme.surface.text};
+      transition: border-color 0.4s ${({ theme }) => theme.ease},
+        background-color 0.4s ${({ theme }) => theme.ease},
+        color 0.4s ${({ theme }) => theme.ease};
+
+      &:hover {
+        color: #fff;
+        background-color: ${({ theme }) => theme.accent};
+        border-color: ${({ theme }) => theme.accent};
+      }
+    }
+
+    & svg {
+      width: 1.8rem;
+      height: 1.8rem;
+      stroke-width: 1.6;
+    }
   }
-
-  ${props =>
-    props.alternate &&
-    css`
-      border-inline-start: 0.2rem solid;
-      padding-left: 1.2rem;
-      padding-right: 0;
-      border-image-source: radial-gradient(
-        circle at top left,
-        ${props => props.theme.tertiary.projectBorder},
-        transparent 30%
-      );
-      @media ${props => props.theme.bp.tabletL} {
-        border: none;
-        padding: 0;
-      }
-    `}
 `;
