@@ -34,7 +34,22 @@ export const postData = [
       },
     ],
   },
-  { id: 'post-placeholder-3', placeholder: true },
+  {
+    id: 'post-tokyo-day',
+    slug: 'from-temple-bells-to-tokyo-tower',
+    date: '2026-12-03',
+    readingTime: 4,
+    tags: ['Tokyo', 'Life in Japan', 'Remote Work'],
+    imageUrl: '/rasters/tokyo-tower-desk.webp',
+    imageWidth: 1200,
+    imageHeight: 900,
+    // referenced from the article body by index: { type: 'figure', index: n }
+    figures: [
+      { src: '/rasters/tokyo-fukagawa-fudodo.webp', width: 1200, height: 900 },
+      { src: '/rasters/tokyo-shibuya-crossing.webp', width: 1200, height: 778 },
+      { src: '/rasters/tokyo-ramen.webp', width: 1200, height: 900 },
+    ],
+  },
   { id: 'post-placeholder-4', placeholder: true },
   { id: 'post-placeholder-5', placeholder: true },
 ];

@@ -299,6 +299,118 @@
           "text": "— END —"
         }
       ]
+    },
+    {
+      "id": 3,
+      "title": "From Temple Bells to Tokyo Tower",
+      "excerpt": "Every new client call starts with the same small talk: so, what is Tokyo actually like? I usually say \"busy\" and move on to the agenda. This is the longer answer — one day in four photos, from an incense-filled temple in the morning to a desk with Tokyo Tower in the window at night. Along the way it turns into a map of my career, because this city is where I learned to build everything I build.",
+      "imageAlt": "The author at night, sitting at his desk with his chin resting on one hand and a slight smile. Behind him two monitors are full of code, and through the window Tokyo Tower glows orange among the office lights of the city.",
+      "body": [
+        {
+          "type": "lead",
+          "text": "Every call with a new client starts the same way. Five minutes of small talk, and then: \"So, what is Tokyo actually like?\""
+        },
+        {
+          "type": "p",
+          "text": "I usually say \"busy\" and get to the agenda. That answer is technically correct and completely useless. So here is the long version: one day, four photos, morning to night."
+        },
+        {
+          "type": "figure",
+          "index": 0,
+          "alt": "A selfie of the author in sunglasses and a black T-shirt in the courtyard of Fukagawa Fudōdō. A white banner with the temple name in black brush characters hangs on the left, and behind him visitors climb the steps to a red hall with a large paper lantern under a grey tiled roof."
+        },
+        {
+          "type": "p",
+          "text": "Morning: Fukagawa Fudōdō, in Monzen-Nakachō. Incense smoke, a giant red lantern, and a fire ritual the monks perform every single day. People come in to pray, then walk back to the subway and go to work. Old Tokyo is not a museum here. It is just the neighbourhood."
+        },
+        {
+          "type": "p",
+          "text": "This is the side of the city visitors never expect. A few subway stops from glass office towers, people have been doing the same ritual, the same way, for more than three hundred years."
+        },
+        {
+          "type": "aside",
+          "text": "Tokyo never deletes anything. It just adds a new layer on top."
+        },
+        {
+          "type": "figure",
+          "index": 1,
+          "alt": "The author in a black T-shirt standing at Shibuya Crossing in the early evening. Behind him are the cylindrical 109 building, a large DHC video screen, the TSUTAYA storefront, and crowds of people walking across the striped crosswalk."
+        },
+        {
+          "type": "p",
+          "text": "Afternoon: Shibuya Crossing. When the lights turn red for the cars, they turn green for everybody else, from every direction at once. Hundreds of people cross in under a minute, and almost nobody bumps into anybody."
+        },
+        {
+          "type": "p",
+          "text": "Shibuya is also where my career started. My first engineering job, while I was still finishing my master's at the University of Tokyo, was as a machine learning engineer at Citadel AI in Shibuya."
+        },
+        {
+          "type": "p",
+          "text": "I have stood at this crossing more times than I can count, and as an engineer I still find it a little beautiful. There is no central controller. Every person runs the same simple rules — watch the gap, keep your pace, never stop in the middle — and the whole thing scales."
+        },
+        {
+          "type": "aside",
+          "text": "The best distributed system in Tokyo. No Kubernetes required."
+        },
+        {
+          "type": "figure",
+          "index": 2,
+          "alt": "The author in a navy shirt with a wave pattern, smiling at a small ramen shop and lifting a thick bundle of noodles with chopsticks. The bowl holds creamy broth, sliced chashu pork, a soft-boiled egg and a sheet of nori, with a ramen poster on the wall behind him."
+        },
+        {
+          "type": "p",
+          "text": "Evening: ramen. A small shop, a poster of the house bowl on the wall, a jug of water on the table. Creamy broth, chashu, a soft-boiled egg with the yolk exactly where it should be, and a square of nori."
+        },
+        {
+          "type": "p",
+          "text": "Nobody in this shop is trying to disrupt anything. The cook has made the same bowl thousands of times, and every one comes out like the last. Japanese has a word for this kind of person: shokunin — someone who spends a lifetime refining one craft."
+        },
+        {
+          "type": "p",
+          "text": "I think about that bowl more than I should when I write code. Production systems do not need to be clever. They need to come out right every single time, long after the cook has gone home."
+        },
+        {
+          "type": "p",
+          "text": "Night: back at my desk. That is the photo at the top of this post — two monitors full of code, and Tokyo Tower glowing orange in the window."
+        },
+        {
+          "type": "p",
+          "text": "From 2022 to early 2025 I was a senior AI engineer at Tenchijin in Minato, the ward Tokyo Tower stands in. Today I lead AI and data engineering for Foundation EGI, a company in Los Altos, California — from right here in Tokyo."
+        },
+        {
+          "type": "p",
+          "text": "That arrangement comes with one rule nobody warns you about. When California opens its laptop in the morning, Tokyo is already past midnight. So the tower and I keep each other company a lot."
+        },
+        {
+          "type": "p",
+          "text": "If you read my first post, you know I have opinions about zip codes. This is the other side of the story. The zip code that pays less is also the one with this view, that bowl of ramen, and a three-hundred-year-old temple a few stops away."
+        },
+        {
+          "type": "p",
+          "text": "So, what is Tokyo actually like?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Morning — old, quiet, and still doing things the way it did three centuries ago",
+            "Afternoon — loud, crowded, and somehow perfectly coordinated",
+            "Evening — one small shop doing one thing perfectly",
+            "Night — a glowing tower, a California stand-up, and a lot of code"
+          ]
+        },
+        {
+          "type": "aside",
+          "text": "Busy. But that was never the whole answer."
+        },
+        {
+          "type": "p",
+          "text": "If you ever visit, send me a message. I will not tell you where the best sushi is. I will tell you where the ramen is."
+        },
+        {
+          "type": "end",
+          "text": "— END —"
+        }
+      ]
     }
   ],
   "back-to-posts": "back to posts",
