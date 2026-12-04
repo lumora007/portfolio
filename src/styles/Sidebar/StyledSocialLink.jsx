@@ -2,20 +2,19 @@ import styled from 'styled-components';
 
 export const StyledSocialLink = styled.li`
   & a {
-    padding: 1rem;
-    /* position: absolute; */
-    right: -2rem;
-  }
+    display: flex;
+    padding: 0.9rem;
+    color: ${({ theme }) => theme.onBackdrop.muted};
+    transition: color 0.4s ${({ theme }) => theme.ease};
 
-  & a:last-child {
-    padding-bottom: 0;
+    &:hover {
+      color: ${({ theme }) => theme.accent};
+    }
   }
 
   & svg {
-    height: 2.1rem;
-    width: 2.1rem;
-    transition: stroke 0.3s;
-    stroke: ${props =>
-      props.atBottom ? props.theme.neutrals.footerText : null};
+    height: 1.8rem;
+    width: 1.8rem;
+    stroke-width: 1.6;
   }
 `;

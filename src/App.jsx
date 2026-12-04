@@ -15,6 +15,8 @@ import Recommendations from './components/Recommendations/Recommendations';
 import Navigation from './components/Navigation/Navigation';
 import { useGlobalContext } from './Context/Context';
 import Footer from './components/Footer/Footer';
+import ScrollBackdrop from './components/Backdrop/ScrollBackdrop';
+import { StyledPage } from './styles/UI/StyledPage';
 import { useHashRoute, matchPostSlug } from './hooks/useHashRoute';
 import { postData } from './data/postData';
 
@@ -50,8 +52,10 @@ function App() {
   return (
     <ThemeProvider theme={currentTheme}>
       <GlobalStyles />
+      <ScrollBackdrop />
       <Navigation />
       <Sidebar />
+      <StyledPage>
       {articleIndex >= 0 ? (
         <main>
           <PostArticle post={postData[articleIndex]} index={articleIndex} />
@@ -69,6 +73,7 @@ function App() {
         </main>
       )}
       <Footer />
+      </StyledPage>
     </ThemeProvider>
   );
 }

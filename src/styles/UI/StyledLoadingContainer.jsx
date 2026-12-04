@@ -1,9 +1,10 @@
 import styled from 'styled-components';
 
 export const StyledLoadingContainer = styled.div`
-  text-align: center;
-  padding: 4rem 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  color: #1e3e67;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background-color: #0a0a0b;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: rgba(243, 241, 236, 0.72);
 `;

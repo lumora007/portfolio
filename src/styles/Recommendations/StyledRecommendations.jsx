@@ -1,33 +1,16 @@
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
+import { sectionShell, surfacePanel } from '../UI/surface';
 
 export const StyledRecommendationsSection = styled.section`
-  display: grid;
-  grid-template-columns: 1fr;
-  row-gap: 6rem;
-  padding: 8rem 0 12rem 0;
-  margin: 0 auto;
-  max-width: 90rem;
-  position: relative;
-
-  @media ${props => props.theme.bp.desktopS} {
-    margin: 0 12rem;
-  }
-  @media ${props => props.theme.bp.desktopXS} {
-    padding-top: 6rem;
-  }
-  @media ${props => props.theme.bp.tabletL} {
-    margin: 0 4rem;
-  }
-  @media ${props => props.theme.bp.mobileL} {
-    margin: 0 2rem;
-  }
+  ${sectionShell};
+  padding-bottom: 8rem;
 `;
 
 export const StyledRecommendationsList = styled(motion.ul)`
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 3rem;
+  gap: 2.4rem;
 
   @media ${props => props.theme.bp.tabletL} {
     grid-template-columns: 1fr;
@@ -37,13 +20,19 @@ export const StyledRecommendationsList = styled(motion.ul)`
 export const StyledRecommendationCard = styled(motion.li)`
   display: flex;
   flex-direction: column;
-  gap: 1.8rem;
+  gap: 2.4rem;
   height: 100%;
-  padding: 2.4rem 2.6rem;
-  border-radius: 0.4rem;
-  background-color: ${props => props.theme.primary.projectDescBg};
-  box-shadow: 0 0.3rem 0.9rem -0.4rem rgb(0 0 0 / 25%);
-  border-left: 0.3rem solid ${props => props.theme.tertiary.projectBorder};
+  padding: 3.6rem 3.6rem 3.2rem;
+  ${surfacePanel};
+  transition: border-color 0.4s ${({ theme }) => theme.ease};
+
+  &:hover {
+    border-color: ${({ theme }) => theme.surface.borderHover};
+  }
+
+  @media ${props => props.theme.bp.mobileL} {
+    padding: 2.8rem 2.4rem 2.4rem;
+  }
 `;
 
 /* Company badge: logo image when provided, otherwise a text chip.
@@ -56,17 +45,17 @@ export const StyledCompanyBadge = styled(motion.a)`
   align-self: flex-start;
   gap: 0.8rem;
   padding: 0.6rem 1.2rem;
-  border-radius: 0.4rem;
+  border-radius: 10rem;
+  border: 0.1rem solid ${({ theme }) => theme.surface.border};
   /* Logos are fixed-colour artwork, so the plate behind them stays constant
      across light and dark themes; text-only badges follow the theme. */
   background-color: ${props =>
-    props.$logoBg ? props.$logoBg : props.theme.primary.skillLiBg};
-  color: ${props => props.theme.primary.skillLiText};
-  font-family: ${props => props.theme.fonts.primary};
-  font-size: 1.3rem;
-  font-weight: 600;
-  letter-spacing: 0.06rem;
-  box-shadow: 0 0.2rem 0.3rem 0 rgb(0 0 0 / 12%);
+    props.$logoBg ? props.$logoBg : props.theme.surface.chipBg};
+  color: ${props => props.theme.surface.chipText};
+  font-family: ${props => props.theme.fonts.mono};
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
 
   & img {
     height: 2.2rem;
@@ -90,9 +79,13 @@ export const StyledRecommendationQuote = styled.blockquote`
 
   & p {
     position: relative;
-    font-size: 1.5rem;
-    font-weight: 500;
-    font-style: ${props => (props.lang === 'ja' ? 'normal' : 'italic')};
+    font-family: ${props =>
+      props.lang === 'ja' ? props.theme.fonts.tertiary : props.theme.fonts.secondary};
+    font-size: 1.8rem;
+    font-weight: 300;
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+    color: ${props => props.theme.surface.text};
 
     @media ${props => props.theme.bp.mobileL} {
       font-size: 1.4rem;
@@ -105,10 +98,11 @@ export const StyledQuoteMark = styled(motion.span)`
   top: -1.4rem;
   left: -0.4rem;
   transform-origin: left center;
-  font-family: ${props => props.theme.fonts.primary};
-  font-size: 6rem;
+  font-family: ${props => props.theme.fonts.secondary};
+  font-size: 6.4rem;
+  font-weight: 200;
   line-height: 1;
-  color: ${props => props.theme.tertiary.projectBorder};
+  color: ${props => props.theme.accent};
 `;
 
 export const StyledRecommendationAuthor = styled(motion.div)`
@@ -116,7 +110,8 @@ export const StyledRecommendationAuthor = styled(motion.div)`
   align-items: center;
   gap: 1.4rem;
   margin-top: auto;
-  padding-top: 0.4rem;
+  padding-top: 2.4rem;
+  border-top: 0.1rem solid ${props => props.theme.surface.border};
 `;
 
 export const StyledRecommendationAvatar = styled(motion.div)`
@@ -127,12 +122,12 @@ export const StyledRecommendationAvatar = styled(motion.div)`
   height: 5.2rem;
   border-radius: 50%;
   overflow: hidden;
-  background-color: ${props => props.theme.primary.skillLiBg};
-  color: ${props => props.theme.primary.skillLiText};
-  border: 0.2rem solid ${props => props.theme.tertiary.projectBorder};
-  font-family: ${props => props.theme.fonts.primary};
-  font-size: 1.6rem;
-  font-weight: 600;
+  background-color: ${props => props.theme.surface.chipBg};
+  color: ${props => props.theme.surface.text};
+  border: 0.1rem solid ${props => props.theme.surface.border};
+  font-family: ${props => props.theme.fonts.mono};
+  font-size: 1.4rem;
+  font-weight: 400;
   letter-spacing: 0.05rem;
 
   & img {
@@ -149,15 +144,14 @@ export const StyledRecommendationCredentials = styled.div`
 
   & h4 {
     font-size: 1.7rem;
+    font-weight: 500;
+    color: ${props => props.theme.surface.text};
   }
 
   & span {
-    font-family: ${props => props.theme.fonts.primary};
     font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: 0.06rem;
-    color: ${props => props.theme.primary.p};
-    opacity: 0.85;
+    font-weight: 400;
+    color: ${props => props.theme.surface.muted};
 
     @media ${props => props.theme.bp.mobileL} {
       font-size: 1.2rem;
@@ -177,14 +171,20 @@ export const StyledProfileLink = styled(motion.a)`
   width: 3.6rem;
   height: 3.6rem;
   border-radius: 50%;
-  background-color: ${props => props.theme.primary.skillLiBg};
-  color: ${props => props.theme.primary.skillLiText};
-  border: 0.1rem solid ${props => props.theme.tertiary.linkBorder};
-  box-shadow: 0 0.2rem 0.3rem 0 rgb(0 0 0 / 12%);
+  background-color: transparent;
+  color: ${props => props.theme.surface.text};
+  border: 0.1rem solid ${props => props.theme.surface.border};
+  transition: background-color 0.4s, border-color 0.4s, color 0.4s;
+
+  &:hover {
+    color: #fff;
+    background-color: ${props => props.theme.accent};
+    border-color: ${props => props.theme.accent};
+  }
 
   & svg {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: 1.6rem;
+    height: 1.6rem;
     stroke: currentColor;
   }
 `;

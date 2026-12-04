@@ -2,17 +2,26 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
 export const StyledSkillItem = styled(motion.li)`
-  padding: 1.4rem 2rem;
-  text-transform: none;
-  border: none;
-  box-shadow: 0 0.3rem 0.3rem 0 rgb(0 0 0 / 15%);
-  background-color: ${props => props.theme.primary.skillLiBg};
-  color: ${props => props.theme.primary.skillLiText};
-  font-family: ${props => props.theme.fonts.primary};
-  font-weight: 600;
-  font-size: 1.8rem;
-  @media ${props => props.theme.bp.mobileL} {
-    font-size: 1.2rem;
-    padding: 1rem 1.6rem;
+  padding: 1.1rem 2rem;
+  border-radius: 10rem;
+  border: 0.1rem solid ${({ theme }) => theme.surface.border};
+  background-color: ${({ theme }) => theme.surface.chipBg};
+  color: ${({ theme }) => theme.surface.text};
+  font-family: ${({ theme }) => theme.fonts.primary};
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+  transition: border-color 0.4s ${({ theme }) => theme.ease},
+    color 0.4s ${({ theme }) => theme.ease};
+
+  &:hover {
+    border-color: ${({ theme }) => theme.accent};
+    color: ${({ theme }) => theme.accent};
+  }
+
+  @media ${({ theme }) => theme.bp.mobileL} {
+    font-size: 1.3rem;
+    padding: 0.9rem 1.6rem;
   }
 `;

@@ -2,31 +2,26 @@ import styled from 'styled-components';
 import { motion } from 'framer-motion';
 
 export const StyledProjectGallery = styled(motion.section)`
-  padding: 0rem 0 12rem 0;
-  margin: 0 auto;
-  max-width: 107rem;
-  display: grid;
-  row-gap: 4rem;
-  column-gap: 3rem;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4rem;
+  width: 100%;
+  max-width: 132rem;
+  margin: 0 auto;
+  padding: 0 10rem 14rem;
 
-  @media ${props => props.theme.bp.desktopS} {
+  @media ${({ theme }) => theme.bp.desktopS} {
     grid-template-columns: repeat(2, 1fr);
-    max-width: 75rem;
+    padding: 0 8rem 14rem;
   }
-
-  @media ${props => props.theme.bp.desktopXS} {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 70rem;
+  @media ${({ theme }) => theme.bp.tabletL} {
+    padding: 0 3.2rem 12rem;
   }
-  @media ${props => props.theme.bp.tabletS} {
+  @media ${({ theme }) => theme.bp.tabletS} {
     grid-template-columns: 1fr;
-    max-width: 35rem;
   }
-
-  & div {
-    border-radius: 0.2rem;
+  @media ${({ theme }) => theme.bp.mobileL} {
+    padding: 0 2rem 12rem;
   }
 `;
